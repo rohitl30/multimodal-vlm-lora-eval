@@ -1,0 +1,125 @@
+[
+  {
+    "model_name": "majority_prior",
+    "split": "test",
+    "provenance": "measured",
+    "n_samples": 15,
+    "exact_match": 0.0,
+    "numeric_tol_acc": 0.0,
+    "token_f1": 0.5654,
+    "json_schema_validity": 1.0,
+    "mean_latency_ms": 0.001,
+    "per_task": [
+      {
+        "task": "bar_chart_value",
+        "n_samples": 5,
+        "exact_match": 0.0,
+        "numeric_tol_acc": 0.0,
+        "token_f1": 0.5,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.001
+      },
+      {
+        "task": "trend_comparison",
+        "n_samples": 5,
+        "exact_match": 0.0,
+        "numeric_tol_acc": 0.0,
+        "token_f1": 0.68,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.001
+      },
+      {
+        "task": "invoice_extraction",
+        "n_samples": 5,
+        "exact_match": 0.0,
+        "numeric_tol_acc": 0.0,
+        "token_f1": 0.5163,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.001
+      }
+    ],
+    "notes": "Fits per-task mode/median on train split only; no image input."
+  },
+  {
+    "model_name": "pixel_color_heuristic",
+    "split": "test",
+    "provenance": "measured",
+    "n_samples": 15,
+    "exact_match": 0.3333,
+    "numeric_tol_acc": 0.3333,
+    "token_f1": 0.7588,
+    "json_schema_validity": 1.0,
+    "mean_latency_ms": 21.733,
+    "per_task": [
+      {
+        "task": "bar_chart_value",
+        "n_samples": 5,
+        "exact_match": 1.0,
+        "numeric_tol_acc": 1.0,
+        "token_f1": 1.0,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 30.775
+      },
+      {
+        "task": "trend_comparison",
+        "n_samples": 5,
+        "exact_match": 0.0,
+        "numeric_tol_acc": 0.0,
+        "token_f1": 0.8,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 16.941
+      },
+      {
+        "task": "invoice_extraction",
+        "n_samples": 5,
+        "exact_match": 0.0,
+        "numeric_tol_acc": 0.0,
+        "token_f1": 0.4765,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 17.482
+      }
+    ],
+    "notes": "Direct PNG pixel inspection (bar heights + trend banner color); no OCR or metadata."
+  },
+  {
+    "model_name": "structured_metadata_upper_bound",
+    "split": "test",
+    "provenance": "oracle_reference",
+    "n_samples": 15,
+    "exact_match": 1.0,
+    "numeric_tol_acc": 1.0,
+    "token_f1": 1.0,
+    "json_schema_validity": 1.0,
+    "mean_latency_ms": 0.001,
+    "per_task": [
+      {
+        "task": "bar_chart_value",
+        "n_samples": 5,
+        "exact_match": 1.0,
+        "numeric_tol_acc": 1.0,
+        "token_f1": 1.0,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.002
+      },
+      {
+        "task": "trend_comparison",
+        "n_samples": 5,
+        "exact_match": 1.0,
+        "numeric_tol_acc": 1.0,
+        "token_f1": 1.0,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.001
+      },
+      {
+        "task": "invoice_extraction",
+        "n_samples": 5,
+        "exact_match": 1.0,
+        "numeric_tol_acc": 1.0,
+        "token_f1": 1.0,
+        "json_schema_validity": 1.0,
+        "mean_latency_ms": 0.001
+      }
+    ],
+    "notes": "Privileged oracle reference reading ground-truth JSON (ceiling only)."
+  }
+]

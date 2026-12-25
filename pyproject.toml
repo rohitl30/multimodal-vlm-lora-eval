@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-vlm-lora-eval"
+version = "0.1.0"
+description = "Multimodal Document/Chart VQA evaluation harness, LoRA/QLoRA VRAM estimator, and Colab fine-tuning workflow for compact open VLMs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rohit Luniya" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pillow>=10.0",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+gpu = [
+    "torch>=2.4",
+    "transformers>=4.49",
+    "peft>=0.14",
+    "bitsandbytes>=0.45",
+    "accelerate>=1.0",
+    "qwen-vl-utils>=0.0.8",
+    "datasets>=3.0",
+]
+vlm-api = [
+    "openai>=1.40",
+    "google-genai>=1.0",
+]
+
+[project.scripts]
+vlm-eval = "vlm_lora.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
